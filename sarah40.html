@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Quiz</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, rgb(63,156,156), rgb(34, 87, 122));
+        }
+
+        #quiz-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            width: 350px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.03);
+        }
+
+        .correct {
+            background-color: green !important;
+        }
+
+        .wrong {
+            background-color: red !important;
+        }
+
+        #scoreDisplay {
+            font-size: 18px;
+            margin-top: 15px;
+            color: #333;
+        }
+
+        #resetBtn {
+            background-color: orange;
+            display: none;
+        }
+
+        #resetBtn:hover {
+            background-color: darkorange;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="quiz-container">
+
+    <h2>Programming Quiz</h2>
+
+    <p id="question"></p>
+
+    <button id="option1"></button>
+    <button id="option2"></button>
+    <button id="option3"></button>
+    <button id="option4"></button>
+
+    <p id="scoreDisplay">Score: 0</p>
+
+    <button id="resetBtn">Restart Quiz</button>
+
+</div>
+
+<script>
+
+let questions = [
+
+{
+    q: "What does HTML stand for?",
+    options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Hyper Tool Markup Language",
+        "None"
+    ],
+    answer: 0
+},
+
+{
+    q: "Which language is used for styling?",
+    options: [
+        "HTML",
+        "JQuery",
+        "CSS",
+        "XML"
+    ],
+    answer: 2
+},
+
+{
+    q: "Which language runs in the browser?",
+    options: [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript"
+    ],
+    answer: 3
+},
+
+{
+    q: "Which tag is used for a paragraph in HTML?",
+    options: [
+        "<p>",
+        "<h1>",
+        "<div>",
+        "<span>"
+    ],
+    answer: 0
+},
+
+{
+    q: "Which company developed JavaScript?",
+    options: [
+        "Google",
+        "Microsoft",
+        "Netscape",
+        "Apple"
+    ],
+    answer: 2
+}
+
+];
+
+let score = 0;
+let current = 0;
+
+const question = document.getElementById("question");
+const scoreDisplay = document.getElementById("scoreDisplay");
+const resetBtn = document.getElementById("resetBtn");
+
+const buttons = [
+    document.getElementById("option1"),
+    document.getElementById("option2"),
+    document.getElementById("option3"),
+    document.getElementById("option4")
+];
+
+function displayQuestion() {
+
+    resetButtonColors();
+
+    question.innerText = questions[current].q;
+
+    buttons.forEach((btn, index) => {
+        btn.innerText = questions[current].options[index];
+        btn.disabled = false;
+        btn.style.display = "block";
+    });
+}
+
+function resetButtonColors() {
+
+    buttons.forEach(btn => {
+        btn.classList.remove("correct");
+        btn.classList.remove("wrong");
+    });
+}
+
+buttons.forEach((btn, index) => {
+
+    btn.addEventListener("click", function() {
+
+        buttons.forEach(button => button.disabled = true);
+
+        if(index === questions[current].answer) {
+            score++;
+            btn.classList.add("correct");
+        } else {
+            btn.classList.add("wrong");
+
+            buttons[questions[current].answer]
+                .classList.add("correct");
+        }
+
+        scoreDisplay.innerText = "Score: " + score;
+
+        setTimeout(() => {
+
+            current++;
+
+            if(current < questions.length) {
+
+                displayQuestion();
+
+            } else {
+
+                question.innerText = "Quiz Completed!";
+
+                buttons.forEach(btn => {
+                    btn.style.display = "none";
+                });
+
+                scoreDisplay.innerText =
+                    "Final Score: " +
+                    score +
+                    " / " +
+                    questions.length;
+
+                resetBtn.style.display = "block";
+            }
+
+        }, 1000);
+
+    });
+
+});
+
+resetBtn.addEventListener("click", function() {
+
+    score = 0;
+    current = 0;
+
+    scoreDisplay.innerText = "Score: 0";
+
+    resetBtn.style.display ="none";
+
+    displayQuestion();
+
+});
+
+displayQuestion();
+
+</script>
+
+</body>
+</html>
